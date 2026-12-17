@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tempo · Mes habitudes</title>
+<meta name="theme-color" content="#faf8f2"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="180.png"><link rel="icon" href="logo.svg">
+<link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head>
+<body><main>
+<header><img width="33" height="33" src="logo.svg" alt="">Tempo<button id="settings" aria-label="Réglages et sauvegardes">•••</button></header>
+<p id="error" role="alert"></p>
+<div class="layout"><section>
+<div class="line"><h1 id="heading"></h1><input type="date" id="date" aria-label="Choisir une date"></div>
+<div id="week"></div>
+<div id="hero">
+<svg viewBox="0 0 340 150" preserveAspectRatio="none" aria-hidden="true">
+<path fill="#ffad77" d="M0 110Q100 90 195 114T340 92V150H0"/>
+<path fill="#f66a40" d="M71 150Q125 122 173 119C242 116 264 57 340 71V150"/>
+<path fill="#aa4027" d="M129 150Q200 117 229 119C270 121 309 84 340 91V150"/>
+<path fill="#282e22" d="M0 135C107 109 178 171 274 127Q319 108 340 113V150H0"/>
+</svg>
+<svg id="sun" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="43" fill="#fffbda"/><g stroke="#25291f" stroke-width="3.5" fill="none" stroke-linecap="round"><path d="M40 40v6m20-6v6M36 56q14 20 28 0"/></g></svg>
+<div id="score" aria-live="polite"></div></div>
+<div id="tasks"></div><p id="saved" aria-live="polite"></p>
+</section>
+<section id="stats">
+<div class="line"><h2>Mon bilan</h2><select id="period" aria-label="Période du bilan"><option value="7">7 jours</option><option value="30">30 jours</option><option value="90">90 jours</option></select></div>
+<div id="results"></div>
+<details><summary>Comment sont calculés les taux ?</summary>Le bilan se termine aujourd’hui. Chaque « oui » compte pour une réussite. Le taux global correspond au nombre de « oui » divisé par le nombre total de réponses. Les cases vides restent hors calcul. Les points sous chaque date indiquent les réponses positives, négatives ou manquantes, dans l’ordre des habitudes.</details>
+</section></div>
+<dialog><div class="line"><h2>Mes données</h2><button id="close" aria-label="Fermer">×</button></div>
+<p>Ton historique reste dans cette appli sur cet appareil. Si tu effaces les données du site ou supprimes l’appli, tu risques de le perdre.</p>
+<button id="download">Sauvegarder un fichier</button><button id="restore">Importer une sauvegarde</button><input hidden type="file" accept=".json,application/json" id="file">
+<h3>Sur iPhone</h3><p>Dans Safari, ouvre le menu de partage et choisis « Sur l’écran d’accueil ». Lance ensuite Tempo depuis son icône pour saisir tes habitudes. Safari et l’appli peuvent avoir des historiques séparés.</p>
+</dialog></main></body></html>
