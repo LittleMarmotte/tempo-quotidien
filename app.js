@@ -72,13 +72,14 @@ function render(){
  $('date').value=selected
  $('heading').textContent=selected===today?'Aujourd’hui':selected===shift(today,-1)?'Hier':noon(selected).toLocaleDateString('fr',{weekday:'long',day:'numeric'})
  const end=selected>shift(today,-7)?today:selected
+ $('back').hidden=end===today
  $('week').innerHTML=Array.from({length:7},(_,i)=>{
   const day=shift(end,i-6), d=noon(day)
   return '<button data-day="'+day+'" aria-pressed="'+(day===selected)+'" aria-label="'+d.toLocaleDateString('fr',{dateStyle:'full'})+', '+count(row(day))+' réussites, '+answered(row(day))+' réponses">'+d.toLocaleDateString('fr',{weekday:'short'}).slice(0,3)+'<b>'+d.getDate()+'</b>'+row(day).map(v=>'<i class="'+(v===true?'y':v===false?'n':'')+'"></i>').join('')+'</button>'
  }).join('')
  const values=row(selected), yes=count(values), done=answered(values)
  $('score').innerHTML='<strong>'+yes+'<span> / 3</span></strong>'+(yes===3?'Journée complète !':yes>1?'habitudes réussies':yes===1?'habitude réussie':done===3?'À retenter demain':'habitudes validées')
- $('sun').style.transform='translateY('+(21-yes*8)+'%)'
+ $('sun').style.transform='translateY('+(10-yes*4)+'%)'
  $('tasks').innerHTML=habits.map(([label,name,color,path],i)=>
  '<div class="task"><svg aria-hidden="true" viewBox="0 0 24 24" style="background:'+color+'" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+path+'"/></svg>'+label+'<div class="choice">'+[false,true].map(v=>'<button class="'+(v?'yes':'no')+'" data-i="'+i+'" aria-label="'+label+' · '+(v?'Oui':'Non')+'" aria-pressed="'+(values[i]===v)+'">'+(v?'✓':'×')+'</button>').join('')+'</div></div>').join('')
  $('saved').textContent=done===3?'Bilan enregistré sur cet appareil':done?done+' sur 3 renseignées · Enregistré':'✓ Oui     ·     × Non     ·     Sauvegarde automatique'
@@ -135,3 +136,4 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()}
 setInterval(()=>{if(today!==now())refresh()},15000)
 refresh()
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{$('error').textContent='Mode hors ligne indisponible.'})
+$('back').onclick=()=>{selected=today;render()}

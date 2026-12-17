@@ -22,7 +22,7 @@ i{display:inline-block;width:5px;height:5px;border-radius:50%;background:#c7c7bb
 i.y{background:#55b883}i.n{background:#f77853}
 #hero{position:relative;isolation:isolate;overflow:hidden;border-radius:23px;background:#ffd49e;height:151px;display:flex;align-items:center;padding:0 6% 13px}
 #hero svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
-#hero #sun{width:27%;height:auto;left:63%;top:5%;z-index:-2;transition:transform .45s}
+#hero #sun{width:25%;max-width:89px;height:auto;left:61%;top:4%;z-index:-2;transition:transform .45s}
 #score{font-size:14px;font-weight:650}
 #score strong{display:block;font-size:54px;letter-spacing:-3px;line-height:1.12}
 #score span{font-size:27px;letter-spacing:-1px}
